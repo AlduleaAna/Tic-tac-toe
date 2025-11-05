@@ -1,38 +1,155 @@
-.App {
-  text-align: center;
-}
-
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+/* ===== FUNDAL ===== */
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #f3e3cf, #e0c6a5, #d1b492);
+  background-size: 300% 300%;
+  animation: gradientMove 12s ease infinite;
   display: flex;
-  flex-direction: column;
-  align-items: center;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
+  align-items: center;
+  height: 100vh;
+}
+
+@keyframes gradientMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ===== CONTAINER ===== */
+.container {
+  background: rgba(255, 253, 250, 0.9);
+  padding: 50px 70px;
+  border-radius: 25px;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+  text-align: center;
+  backdrop-filter: blur(10px);
+  animation: fadeIn 1s ease-in-out;
+}
+
+/* ===== INTRO ===== */
+.intro-title {
+  font-size: 2em;
+  color: #5a3e2b;
+  margin-bottom: 20px;
+}
+
+.player-setup input {
+  width: 80%;
+  padding: 15px;
+  margin: 10px 0;
+  border-radius: 12px;
+  border: 2px solid #c8a77a;
+  font-size: 1.1em;
+  text-align: center;
+  background-color: #fffaf4;
+}
+
+.start-btn {
+  background: linear-gradient(135deg, #c79a67, #b18254);
+  border: none;
+  border-radius: 12px;
+  padding: 12px 28px;
   color: white;
+  font-weight: bold;
+  font-size: 1.2em;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.start-btn:hover {
+  transform: scale(1.05);
+  background: linear-gradient(135deg, #b18254, #946a3d);
 }
 
-.App-link {
-  color: #61dafb;
+/* ===== STATUS ===== */
+.status {
+  font-size: 2em;
+  font-weight: 700;
+  color: #4e3723;
+  margin-bottom: 20px;
+  animation: popIn 1s ease-in;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+/* ===== TABLA ===== */
+.board-row {
+  display: flex;
+  justify-content: center;
+}
+.square {
+  width: 110px;
+  height: 110px;
+  margin: 8px;
+  border-radius: 15px;
+  background-color: #f8eee3;
+  border: 2px solid #b7956a;
+  font-size: 2.8em;
+  font-weight: 700;
+  color: #4e3723;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.square:hover {
+  transform: scale(1.1);
+  background-color: #eddac4;
+}
+.square.highlight {
+  background-color: #ffe9b6;
+  box-shadow: 0 0 15px #ffcf75;
+}
+
+/* ===== SCOR ===== */
+.scoreboard {
+  background-color: #f3e1cb;
+  border-radius: 15px;
+  padding: 20px;
+  width: 280px;
+  margin: 30px auto;
+  font-size: 1.3em;
+  font-weight: 600;
+  color: #5b3f29;
+  box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* ===== FELICITĂRI ===== */
+.congrats {
+  font-size: 2.6em;
+  color: #7b512b;
+  font-weight: 900;
+  margin-top: 25px;
+  text-shadow: 0 0 12px #f7d593, 0 0 20px #f7d593;
+  animation: glow 1.5s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+  from { text-shadow: 0 0 10px #f7d593; }
+  to { text-shadow: 0 0 25px #f7b846; }
+}
+
+/* ===== BUTOANE ===== */
+button {
+  background-color: #b88a58;
+  border: none;
+  border-radius: 12px;
+  padding: 15px 25px;
+  margin: 8px;
+  color: white;
+  font-weight: 600;
+  font-size: 1.1em;
+  cursor: pointer;
+  transition: 0.3s;
+}
+button:hover {
+  background-color: #966d3c;
+  transform: translateY(-3px);
+}
+
+/* ===== ANIMAȚII ===== */
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes popIn {
+  0% { transform: scale(0.8); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
 }

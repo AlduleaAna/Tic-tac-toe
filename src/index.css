@@ -1,12 +1,110 @@
+/* ============================= */
+/*   STIL GENERAL APLICAȚIE      */
+/* ============================= */
+
 body {
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  font-family: 'Poppins', 'Segoe UI', 'Roboto', sans-serif;
+  background: linear-gradient(135deg, #f5f2eb, #e8dfd1); /* crem deschis spre bej */
+  color: #3c3c3c; /* gri neutru pentru text */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
 }
 
+/* Înlătură efectele aspre de pe text */
+* {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  box-sizing: border-box;
+}
+
+/* ============================= */
+/*   DESIGNUL CONTAINERULUI      */
+/* ============================= */
+
+.game {
+  background: #fffdf8; /* alb cald, aproape crem */
+  padding: 35px 40px;
+  border-radius: 16px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  width: 400px;
+  transition: all 0.3s ease-in-out;
+}
+
+.game:hover {
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+/* ============================= */
+/*        TABELA DE JOC          */
+/* ============================= */
+
+.board-row {
+  display: flex;
+  justify-content: center;
+}
+
+.square {
+  width: 85px;
+  height: 85px;
+  background-color: #f3efe9;
+  border: 2px solid #b8a996;
+  border-radius: 12px;
+  font-size: 32px;
+  font-weight: 600;
+  color: #3d3d3d;
+  margin: 4px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.square:hover {
+  background-color: #e8dfd1;
+  transform: scale(1.05);
+}
+
+/* X și O colorate elegant */
+.square.X {
+  color: #d26b4b; /* maro roșiatic, cald */
+}
+
+.square.O {
+  color: #678d58; /* verde măsliniu neutru */
+}
+
+/* ============================= */
+/*      TEXTURI ȘI BUTOANE       */
+/* ============================= */
+
+.status {
+  margin-top: 20px;
+  font-size: 18px;
+  font-weight: bold;
+  color: #5c5448;
+}
+
+button {
+  background-color: #d5c7b2;
+  border: none;
+  color: #3b342c;
+  font-weight: 500;
+  padding: 8px 18px;
+  margin-top: 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+button:hover {
+  background-color: #c8bca9;
+}
+
+/* ============================= */
+/*      COD & DETALII TEHNICE    */
+/* ============================= */
 code {
   font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
     monospace;
